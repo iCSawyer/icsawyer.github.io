@@ -11,6 +11,7 @@ $content-width: 960px;
 $label-width: 116px;
 $label-gap: 16px;
 $label-breakpoint: 768px;
+$date-width: 96px;
 $photo-width: 160px;
 $text-color: #111113;
 $body-color: #45454a;
@@ -78,20 +79,20 @@ a {
     margin-bottom: 0.55em;
   }
 
-  /* News: the date sits in its own column; emphasis uses the accent colour instead of bold */
-  > ul > li:has(.news-date) {
-    padding-left: 72px;
+  /* News, Awards and Services: the date sits in its own column on the right */
+  > ul > li:has(.item-date) { padding-right: $date-width; }
 
-    strong {
-      font-weight: inherit;
-      color: $link-color;
-    }
+  .item-date {
+    position: absolute;
+    right: 0;
+    color: $muted-color;
+    white-space: nowrap;
   }
 
-  .news-date {
-    position: absolute;
-    left: 0;
-    color: $muted-color;
+  /* News: emphasis uses the accent colour instead of bold */
+  > h1#news + ul strong {
+    font-weight: inherit;
+    color: $link-color;
   }
 
   /* Publication entries: one list per group, and kramdown wraps each
@@ -149,7 +150,11 @@ a {
 
   > h1:first-child { margin-top: 0; }
 
-  > h1 + h3 { margin-top: 0; }
+  > h1 + h3 {
+    margin-top: 0;
+    /* Same line height as list text, so it lines up with the label beside it */
+    @media (min-width: $label-breakpoint) { line-height: 1.75; }
+  }
 
   h2 {
     font-size: 0.95rem;
@@ -273,7 +278,7 @@ a {
 
   /* Links inside running text (intro, news, paper notes) get a small ↗ */
   .profile-header__intro a,
-  > ul > li:has(.news-date) a,
+  > h1#news + ul a,
   .pub-note a {
     &::after {
       content: "\2197";
@@ -798,8 +803,8 @@ $photo-viewer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
   .page__content .profile-header__links a { padding: 0.35em; }
 
   /* News: the date sits inline before the text, so the text gets the full width */
-  .page__content > ul > li:has(.news-date) { padding-left: 0; }
-  .page__content .news-date {
+  .page__content > h1#news + ul > li { padding-right: 0; }
+  .page__content > h1#news + ul .item-date {
     position: static;
     margin-right: 0.5em;
   }

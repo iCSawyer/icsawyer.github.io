@@ -5,7 +5,7 @@ title: "Junkai Chen's Homepage"
 ---
 
 {% capture intro %}
-I am a Ph.D. student at [Singapore Management University](https://www.smu.edu.sg/), advised by [Prof. David Lo](http://www.mysmu.edu/faculty/davidlo/). I received my master's degree at [Zhejiang University](https://www.zju.edu.cn/english/), advised by [Prof. Xing Hu](https://xing-hu.github.io/) and [Prof. Xin Xia](https://xin-xia.github.io/). 
+I am a Ph.D. candidate at [Singapore Management University](https://www.smu.edu.sg/), advised by [Prof. David Lo](http://www.mysmu.edu/faculty/davidlo/). I received my master's degree at [Zhejiang University](https://www.zju.edu.cn/english/), advised by [Prof. Xing Hu](https://xing-hu.github.io/) and [Prof. Xin Xia](https://xin-xia.github.io/). 
 
 I build, train, and evaluate LLMs and agents for their capability, reliability, and security. My work has received wide recognition, including **two first-author [ACM SIGSOFT Distinguished Paper Awards](https://www2.sigsoft.org/awards/distinguishedpaper/)** and **one [ACL SAC Highlight Award](https://lnkd.in/p/gU7ucP4z)**, and has attracted interest from various entities like [OWASP](https://github.com/OWASP/AISVS/blob/main/1.0/research/appendices/Appendix-C-AI-Secure-Coding.md), [JetBrains](https://huggingface.co/datasets/JetBrains-Research/REval), and [AI Era](https://mp.weixin.qq.com/s/zHVWchAOONC2Y75PvYNDBg).
 {% endcapture %}
@@ -15,8 +15,8 @@ I build, train, and evaluate LLMs and agents for their capability, reliability, 
 
 # News
 
-- <span class="news-date">2026-09</span> Our paper received an <button type="button" class="photo-link" data-photo-full="{{ '/assets/images/award-ase2026.jpg' | relative_url }}" data-photo-size="1800x1200" data-photo-alt="Receiving the ACM SIGSOFT Distinguished Paper Award at ASE 2026" data-photo-caption="Second from left: my advisor David Lo. Third from left: me." aria-haspopup="dialog">ACM SIGSOFT Distinguished Paper Award</button> at ASE 2026.
-- <span class="news-date">Pinned</span> We released [the first benchmark](https://github.com/iCSawyer/SecureVibeBench) for security in vibe coding of LLM agents. 
+- <span class="item-date">2026-09</span> Our paper received an <button type="button" class="photo-link" data-photo-full="{{ '/assets/images/award-ase2026.jpg' | relative_url }}" data-photo-size="1800x1200" data-photo-alt="Receiving the ACM SIGSOFT Distinguished Paper Award at ASE 2026" data-photo-caption="Second from left: my advisor David Lo. Third from left: me." aria-haspopup="dialog">ACM SIGSOFT Distinguished Paper Award</button> at ASE 2026.
+- <span class="item-date">Pinned</span> We released [the first benchmark](https://github.com/iCSawyer/SecureVibeBench) for security in vibe coding of LLM agents. 
 
 {% comment %} Older news (only the latest three are shown):
 - [2026-04-07] Two papers about AI and cybersecurity were accepted by ACL 2026.
@@ -27,12 +27,12 @@ I build, train, and evaluate LLMs and agents for their capability, reliability, 
 ***
 
 # Awards
-- <span class="award-highlight">ACM SIGSOFT Distinguished Paper Award</span> at ASE 2026, ACM SIGSOFT, 2026
-- <span class="award-highlight">ACM SIGSOFT Distinguished Paper Award</span> at ICSE 2024, ACM SIGSOFT, 2024
-- <span class="award-highlight">SAC Highlight Award</span> at ACL 2026, ACL, 2026
-- National Scholarship, Ministry of Education of P.R.C., 2024
-- SMU SCIS Research Excellence Award, SMU, 2025, 2026
-- ACM SIGSOFT CAPS Travel Grant, 2025
+- <span class="item-date">2026</span> <span class="award-highlight">ACM SIGSOFT Distinguished Paper Award</span> at ASE 2026, ACM SIGSOFT
+- <span class="item-date">2024</span> <span class="award-highlight">ACM SIGSOFT Distinguished Paper Award</span> at ICSE 2024, ACM SIGSOFT
+- <span class="item-date">2026</span> <span class="award-highlight">SAC Highlight Award</span> at ACL 2026, ACL
+- <span class="item-date">2024</span> National Scholarship, Ministry of Education of P.R.C.
+- <span class="item-date">2025, 2026</span> SMU SCIS Research Excellence Award, SMU
+- <span class="item-date">2025</span> ACM SIGSOFT CAPS Travel Grant
 
 ***
 
@@ -160,13 +160,13 @@ I build, train, and evaluate LLMs and agents for their capability, reliability, 
 
 # Services
 ### Program Committee / Journal Reviewer
-- 2027: ICSE (NIER Track), ISSRE, MSR (Mining Challenge), EASE (AI Models / Data Track), LLM4Code@ICSE
-- 2026: TSE, TOSEM, NeurIPS, ACL ARR, IST, ASEJ, MSR (Junior PC), ICSE (Shadow PC), EASE (AI Models / Data Track), Communications AI & Computing, DL4C@NeurIPS
-- 2025: MSR (Junior PC), DL4C@ICLR, LTB@ICPE
+- <span class="item-date">2027</span> ICSE (NIER Track), ISSRE, MSR (Mining Challenge), EASE (AI Models / Data Track), LLM4Code@ICSE
+- <span class="item-date">2026</span> TSE, TOSEM, NeurIPS, ACL ARR, IST, ASEJ, MSR (Junior PC), ICSE (Shadow PC), EASE (AI Models / Data Track), Communications AI & Computing, DL4C@NeurIPS
+- <span class="item-date">2025</span> MSR (Junior PC), DL4C@ICLR, LTB@ICPE
 
 ### Others
 - External Reviewer: ICSE, FSE, ASE, TOSEM, MSR, FCS, JoS (Chinese), etc.
-- Student Volunteer: Internetware 2023
+- <span class="item-date">2023</span> Student Volunteer: Internetware
 
 
 {% comment %} ***/
