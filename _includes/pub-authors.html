@@ -1,0 +1,14 @@
+{%- assign authors = include.names | split: ", " -%}
+{%- for byline_name in authors -%}
+  {%- assign author_name = byline_name | remove: "*" -%}
+  {%- assign homepage = site.data.author_homepages[author_name] -%}
+  {%- unless forloop.first -%}, {% if forloop.last %}and {% endif %}{% endunless -%}
+  {%- if author_name == site.author.name -%}<strong>{%- endif -%}
+  {%- if homepage -%}
+    <a class="pub-author" href="{{ homepage | escape }}">{{ author_name | escape }}</a>
+  {%- else -%}
+    {{ author_name | escape }}
+  {%- endif -%}
+  {%- if byline_name contains "*" -%}<span class="eq-contrib">*</span>{%- endif -%}
+  {%- if author_name == site.author.name -%}</strong>{%- endif -%}
+{%- endfor -%}

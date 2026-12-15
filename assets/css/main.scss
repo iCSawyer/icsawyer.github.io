@@ -54,6 +54,19 @@ a {
   color: $link-color-hover;
 }
 
+/* Match the theme's #goog-wm-sb specificity on hover. */
+#main .page__content a.pub-author {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+    text-decoration: underline dashed;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
 /* ── Page content ── */
 
 .page__content {
