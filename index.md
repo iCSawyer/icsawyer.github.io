@@ -123,7 +123,7 @@ I build, train, and evaluate LLMs and agents for their capability, reliability, 
 
 - [**Trustworthy Runtime Error Healing in Real-World Repositories: A Benchmark and Guardrail**](https://arxiv.org/abs/2609.39086)<br/>
   {% include pub-authors.html names="Gou Tan, Pengfei Chen, Zhensu Sun, Jieke Shi, Junkai Chen, Ting Zhang, Weifeng Sun, Junda He, Shuai Liang, Chuanfu Zhang, Lwin Khin Shar, David Lo" %}.<br/>
-  <span class="pub-venue">Preprint</span> <span class="pub-venue-full"></span><br/>
+  <span class="pub-venue">ICLR 2027</span> <span class="pub-venue-full">The 15th International Conference on Learning Representations</span><br/>
   <a class="pub-link" href="https://arxiv.org/pdf/2609.39086" target="_blank">PDF</a>
 
 - [**AgentSZZ: Teaching the LLM Agent to Play Detective with Bug-Inducing Commits**](https://arxiv.org/abs/2604.02665)<br/>
