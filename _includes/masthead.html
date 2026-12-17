@@ -2,7 +2,7 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.name }}</a>
         <ul class="visible-links">
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
@@ -31,3 +31,29 @@
     </div>
   </div>
 </div>
+
+<script>
+  // Mark the nav link of the section being read
+  (function () {
+    var nav = document.getElementById('site-nav');
+    if (!nav) return;
+    function update() {
+      var current = '';
+      var sections = document.querySelectorAll('.page__content > h1[id]');
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top < 140) current = sections[i].id;
+      }
+      // At the very bottom the last section may never reach the top
+      if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1].id;
+      }
+      var links = nav.querySelectorAll('a[href*="#"]');
+      for (var j = 0; j < links.length; j++) {
+        links[j].classList.toggle('is-current', !!current && links[j].hash === '#' + current);
+      }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('DOMContentLoaded', update);
+  })();
+</script>

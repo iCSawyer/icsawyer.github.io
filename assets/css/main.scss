@@ -722,22 +722,27 @@ $photo-viewer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
   .greedy-nav a {
-    font-weight: 500;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 0.88rem;
   }
 
   .greedy-nav .visible-links a:not(.site-title) {
     color: $muted-color;
     &:hover { color: $text-color; }
+    &::before { display: none; } /* no hover bar under the links */
   }
 
-  .site-title {
+  /* The section being read */
+  .greedy-nav a.is-current,
+  .greedy-nav .visible-links a.is-current:not(.site-title) {
+    color: $link-color;
+  }
+
+  .greedy-nav .site-title {
     font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    color: $text-color;
   }
 }
 
