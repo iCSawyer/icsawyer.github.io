@@ -33,27 +33,112 @@
 </div>
 
 <script>
-  // Mark the nav link of the section being read
+  // Nav clicks: one eased scroll to the section, and the link of the section being read is marked
   (function () {
     var nav = document.getElementById('site-nav');
     if (!nav) return;
-    function update() {
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var chosen = null; // link id just clicked: stays marked until the reader scrolls on their own
+    var frame = 0;
+
+    // Room left above a section, shared with plain #links through the CSS
+    function offset() {
+      return parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    }
+
+    function mark() {
       var current = '';
-      var sections = document.querySelectorAll('.page__content > h1[id]');
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].getBoundingClientRect().top < 140) current = sections[i].id;
-      }
-      // At the very bottom the last section may never reach the top
-      if (sections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        current = sections[sections.length - 1].id;
+      if (chosen !== null) {
+        current = chosen;
+      } else {
+        var sections = document.querySelectorAll('.page__content > h1[id]');
+        var line = offset() + 60;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top < line) current = sections[i].id;
+        }
+        // At the very bottom the last section may never reach the top
+        if (sections.length && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+          current = sections[sections.length - 1].id;
+        }
       }
       var links = nav.querySelectorAll('a[href*="#"]');
       for (var j = 0; j < links.length; j++) {
         links[j].classList.toggle('is-current', !!current && links[j].hash === '#' + current);
       }
     }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    document.addEventListener('DOMContentLoaded', update);
+
+    // Where the page has to be for the target (null: the top of the page)
+    function destination(target) {
+      if (!target) return 0;
+      var y = target.getBoundingClientRect().top + window.scrollY - offset();
+      return Math.max(0, Math.min(y, root.scrollHeight - window.innerHeight));
+    }
+
+    function scrollToTarget(target) {
+      cancelAnimationFrame(frame);
+      var from = window.scrollY;
+      var distance = Math.abs(destination(target) - from);
+      if (reduceMotion.matches || distance < 2) {
+        window.scrollTo(0, destination(target));
+        return;
+      }
+      // Longer trips take a little longer, within limits
+      var duration = Math.min(700, 320 + distance * 0.2);
+      var start = null;
+      function step(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+        window.scrollTo(0, from + (destination(target) - from) * eased);
+        if (t < 1) frame = requestAnimationFrame(step);
+      }
+      frame = requestAnimationFrame(step);
+    }
+
+    // Captured before it reaches the link, where the theme's own smooth scroll would fight this one
+    nav.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.pathname !== location.pathname) return;
+      var id = link.hash.slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (id && !target) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash || link.pathname);
+
+      // Close the phone menu (the theme's handler doesn't see this click)
+      nav.querySelector('.hidden-links').classList.add('hidden');
+      nav.querySelector('.greedy-nav__toggle').classList.remove('close');
+
+      chosen = id;
+      mark();
+      scrollToTarget(target);
+      if (target) { // keyboard users carry on from the section
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }, true);
+
+    // The reader takes over: stop the animation and follow their position again
+    function release() {
+      cancelAnimationFrame(frame);
+      chosen = null;
+    }
+    ['wheel', 'touchmove', 'popstate'].forEach(function (type) {
+      window.addEventListener(type, release, { passive: true });
+    });
+    window.addEventListener('mousedown', function (event) {
+      if (!nav.contains(event.target)) release(); // e.g. dragging the scrollbar
+    });
+    window.addEventListener('keydown', function (event) {
+      if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(event.key)) release();
+    });
+
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    document.addEventListener('DOMContentLoaded', mark);
   })();
 </script>
