@@ -8,11 +8,20 @@ $global-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", san
 $header-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 $x-large: 1280px;
 $content-width: 960px;
-$label-width: 116px;
-$label-gap: 16px;
+$label-width: 152px; /* also the width of the photo in the profile header */
+$label-gap: 28px;
 $label-breakpoint: 768px;
 $date-width: 96px;
-$photo-width: 160px;
+$body-size: 0.95rem;
+$body-leading: 1.75;
+/* How far body text sits inside its line box: its baseline above the bottom, and just
+   as much its capitals below the top (half-leading plus 0.241em in Inter) */
+$body-inset: (($body-leading - 1.21) / 2 + 0.241) * $body-size;
+$icon-size: 1.1rem;
+$icon-box: 1.12 * $icon-size; /* the square each contact icon is drawn in */
+$icon-ink: $icon-box * 1.125 / 24; /* its strokes stop this far inside the square */
+$icon-pad: 0.2 * $icon-size;
+$icon-pad-phone: 0.35 * $icon-size;
 $text-color: #111113;
 $body-color: #45454a;
 $muted-color: #86868b;
@@ -72,8 +81,8 @@ a {
 
   /* Body text */
   p, li, dl {
-    font-size: 0.95rem;
-    line-height: 1.75;
+    font-size: $body-size;
+    line-height: $body-leading;
     color: $body-color;
   }
 
@@ -365,41 +374,51 @@ a {
 
 /* ── Profile header ── */
 
-/* Portrait travel photo on the left (flush with the section labels),
-   name + role, the intro and icon links on the right. On phones the photo
-   shrinks next to the name, and the intro takes the full width below. */
+/* The header sits on the page's two columns: the photo, with the icon links under it,
+   fills the label column, and the name, role and intro start where every section's
+   content starts. The photo's top is level with the name's capitals, and the icons
+   stand on the baseline of the intro's last line.
+   On phones the photo sits beside the name, role and icons (name level with its top,
+   icons with its bottom), with the intro at full width below. */
 .page__content .profile-header {
   display: grid;
-  grid-template-columns: $photo-width 1fr;
-  /* The empty 1fr rows above and below centre the text against the photo */
-  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-columns: $label-width 1fr;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
-    "avatar ."
-    "avatar title"
-    "avatar intro"
-    "avatar links"
-    "avatar .";
-  column-gap: 28px;
+    "side title"
+    "side intro";
+  column-gap: $label-gap;
+  /* A section's first line of text starts this far below its rule; the photo does the same below the top bar */
+  margin-top: $body-inset;
 
   @media (min-width: $label-breakpoint) {
     margin-left: -($label-width + $label-gap);
   }
 
   @media (max-width: $label-breakpoint - 1) {
-    grid-template-columns: 88px 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: 96px 1fr;
+    grid-template-rows: auto auto auto;
     grid-template-areas:
       "avatar title"
-      "intro intro"
-      "links links";
-    column-gap: 1em;
+      "avatar links"
+      "intro intro";
+    column-gap: 18px;
   }
+}
+
+.page__content .profile-header__side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: $body-inset; /* the icons stand on the baseline of the intro's last line */
+
+  /* Phones: the photo and the icons go to separate grid areas */
+  @media (max-width: $label-breakpoint - 1) { display: contents; }
 }
 
 /* The photo is a button that opens the photo viewer below */
 .page__content .profile-header__photo {
-  grid-area: avatar;
-  align-self: start;
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -407,13 +426,26 @@ a {
   background: none;
   cursor: zoom-in;
 
-  @media (max-width: $label-breakpoint - 1) { align-self: center; }
+  /* Takes the height the text beside it leaves, so the icons under it end with the text
+     however the intro wraps; kept between 10:11 and 2:3 (the photo itself is 4:5) */
+  @media (min-width: $label-breakpoint) {
+    flex: 1 1 auto;
+    min-height: $label-width * 1.1;
+    max-height: $label-width * 1.5;
+  }
+
+  @media (max-width: $label-breakpoint - 1) {
+    grid-area: avatar;
+    align-self: start;
+    aspect-ratio: 4 / 5;
+  }
 }
 
 .page__content .profile-header__avatar {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
   border-radius: 4px;
   transition: opacity 0.15s ease;
@@ -428,25 +460,25 @@ a {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.2em 0.9em;
-  margin-bottom: 1.2em;
+  margin-bottom: 1em;
 
   @media (max-width: $label-breakpoint - 1) {
-    align-self: center;
+    align-self: start;
     margin-bottom: 0;
   }
 }
 
 .page__content .profile-header__name {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-size: 1.9rem;
-  font-weight: 600;
+  font-family: Newsreader, Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
   text-transform: none;
   line-height: 1.15;
-  margin: 0;
+  margin: -0.115em 0 0; /* the capitals start level with the top of the photo */
   &::after { display: none; }
 
-  @media (max-width: $label-breakpoint - 1) { font-size: 1.4rem; }
+  @media (max-width: $label-breakpoint - 1) { font-size: 1.65rem; }
 }
 
 .page__content .profile-header__role {
@@ -454,29 +486,52 @@ a {
   font-size: 0.88rem;
   line-height: 1.4;
   color: $muted-color;
+  text-wrap: balance; /* on phones it wraps: no single word left on the last line */
 }
 
 .page__content .profile-header__links {
-  grid-area: links;
   display: flex;
-  gap: 0.15em;
+  justify-content: space-between; /* first and last icon flush with the photo's edges */
   list-style: none;
-  margin: 0.9em 0 0 -0.3em; /* pulls the first icon's padding out so it lines up with the text */
+  /* The negative margins cancel the icons' own padding and the blank rim of their squares,
+     so the strokes themselves line up with the photo and the text */
+  margin: (0.55rem - $icon-ink) (-($icon-pad + $icon-ink)) (-($icon-pad + $icon-ink));
   padding: 0;
+
+  @media (max-width: $label-breakpoint - 1) {
+    grid-area: links;
+    align-self: end;
+    justify-content: flex-start;
+    gap: 0.3rem;
+    margin: 0 0 (-($icon-pad-phone + $icon-ink)) (-($icon-pad-phone + $icon-ink));
+  }
 
   li {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: $icon-size;
     line-height: 1;
   }
 
   a, a:visited {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 0.2em;
+    padding: $icon-pad;
     color: $muted-color;
     text-decoration: none;
     &:hover { color: $text-color; }
+  }
+
+  /* Line icons: all five drawn in the same square with the same stroke */
+  svg {
+    display: block;
+    width: $icon-box;
+    height: $icon-box;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
@@ -497,31 +552,25 @@ $profile-link-colors: (
   }
 }
 
-/* The name slides out beside the icon on hover (still read out by screen readers when hidden) */
+/* The name fades in under the icon on hover (still read out by screen readers when hidden) */
 .page__content .profile-header__label {
-  display: inline-block;
-  max-width: 0;
-  overflow: hidden;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
   white-space: nowrap;
   opacity: 0;
+  pointer-events: none;
   font-size: 0.72em;
   font-weight: 500;
-  line-height: 1.4; /* the list's line-height of 1 clips descenders like the g in "Google" */
-  transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.2s ease;
+  line-height: 1.4;
+  transition: opacity 0.2s ease;
 }
 
-.page__content .profile-header__links a:focus-visible .profile-header__label {
-  max-width: 8em;
-  margin-left: 0.35em;
-  opacity: 1;
-}
+.page__content .profile-header__links a:focus-visible .profile-header__label { opacity: 1; }
 
 @media (hover: hover) {
-  .page__content .profile-header__links a:hover .profile-header__label {
-    max-width: 8em;
-    margin-left: 0.35em;
-    opacity: 1;
-  }
+  .page__content .profile-header__links a:hover .profile-header__label { opacity: 1; }
 }
 
 .page__content .profile-header__intro {
@@ -529,7 +578,8 @@ $profile-link-colors: (
   > p:last-child { margin-bottom: 0; }
   strong { font-weight: 600; } /* Inter is only loaded up to 600; asking for 700 gets a faux bold */
 
-  @media (max-width: $label-breakpoint - 1) { margin-top: 1em; }
+  /* Phones: as far below the photo as one paragraph is below another */
+  @media (max-width: $label-breakpoint - 1) { margin-top: 0.9 * $body-size + $body-inset; }
 }
 
 /* ── Photo viewer ── */
@@ -737,6 +787,11 @@ $photo-viewer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
     font-size: 0.88rem;
   }
 
+  /* With every link showing, the last one ends flush with the content's right edge */
+  @media (min-width: $label-breakpoint) {
+    .greedy-nav .visible-links li:last-child a { margin-right: 0; }
+  }
+
   .greedy-nav .visible-links a:not(.site-title) {
     color: $muted-color;
     &:hover { color: $text-color; }
@@ -795,7 +850,7 @@ $photo-viewer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
 
   /* A light menu button instead of the theme's solid black block */
   .greedy-nav__toggle {
-    padding: 0 0.25rem 0 0.75rem;
+    padding: 0 0 0 0.75rem; /* its right end flush with the content's right edge */
     background: transparent;
 
     .navicon,
@@ -829,7 +884,7 @@ $photo-viewer-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
   }
 
   /* Bigger tap targets for the contact icons */
-  .page__content .profile-header__links a { padding: 0.35em; }
+  .page__content .profile-header__links a { padding: $icon-pad-phone; }
 
   /* News: the date sits inline before the text, so the text gets the full width */
   .page__content > h1#news + ul > li { padding-right: 0; }
