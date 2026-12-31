@@ -469,16 +469,16 @@ a {
 }
 
 .page__content .profile-header__name {
-  font-family: Newsreader, Georgia, serif;
-  font-size: 2.1rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-size: 1.97rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-transform: none;
   line-height: 1.15;
-  margin: -0.115em 0 0; /* the capitals start level with the top of the photo */
+  /* Top: the capitals start level with the top of the photo. Bottom: room under the baseline */
+  margin: -0.2em 0 0.155em;
   &::after { display: none; }
 
-  @media (max-width: $label-breakpoint - 1) { font-size: 1.65rem; }
+  @media (max-width: $label-breakpoint - 1) { font-size: 1.54rem; }
 }
 
 .page__content .profile-header__role {
@@ -576,7 +576,7 @@ $profile-link-colors: (
 .page__content .profile-header__intro {
   grid-area: intro;
   > p:last-child { margin-bottom: 0; }
-  strong { font-weight: 600; } /* Inter is only loaded up to 600; asking for 700 gets a faux bold */
+  strong { font-weight: 600; color: $link-color; } /* Inter is only loaded up to 600; asking for 700 gets a faux bold */
 
   /* Phones: as far below the photo as one paragraph is below another */
   @media (max-width: $label-breakpoint - 1) { margin-top: 0.9 * $body-size + $body-inset; }
